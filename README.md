@@ -23,9 +23,11 @@ A minimal example looks like this:
 }
 ```
 
-> [!IMPORTANT]
-> You must inherit `inputs.self` so that treefmt-nix can locate and
-> check the files within your project.
+> [!NOTE]
+> You may want to inherit `inputs.self` so that treefmt-nix can locate and
+> check the files within your project. If not, it checks files under the
+> directory specified by module argument `src`.
+> Read [the flakelight documentation][flakelight-src] for more detail.
 
 You can also use this module with other flakelight modules.
 An example with [flakelight-rust] would be:
@@ -73,5 +75,6 @@ The default value is `true`.
 [The BSD 3-clause license](LICENSE).
 
 [flakelight]: https://github.com/nix-community/flakelight
+[flakelight-src]: https://github.com/nix-community/flakelight/blob/master/API_GUIDE.md#module-arguments
 [flakelight-rust]: https://github.com/accelbread/flakelight-rust
 [treefmt-nix]: https://github.com/numtide/treefmt-nix

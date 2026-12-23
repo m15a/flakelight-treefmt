@@ -2,6 +2,7 @@
   lib,
   config,
   inputs,
+  src,
   ...
 }:
 
@@ -53,7 +54,7 @@ in
     })
     {
       formatter = mkForce wrapper;
-      checks.formatting = mkForce (pkgs: (build pkgs).check inputs.self);
+      checks.formatting = mkForce (pkgs: (build pkgs).check (if inputs ? self then inputs.self else src));
     }
   ];
 }
