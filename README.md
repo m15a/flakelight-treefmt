@@ -13,9 +13,8 @@ A minimal example looks like this:
 {
   inputs.flakelight-treefmt.url = "github:m15a/flakelight-treefmt";
   outputs =
-    { self, flakelight-treefmt, ... }:
+    { flakelight-treefmt, ... }:
     flakelight-treefmt ./. {
-      inputs.self = self;
       treefmtConfig = {
         programs.nixfmt.enable = true;
       };
@@ -24,10 +23,28 @@ A minimal example looks like this:
 ```
 
 > [!NOTE]
-> You may want to inherit `inputs.self` so that treefmt-nix can locate
-> and check the files within your project. If not, it checks files under
-> the directory specified by module argument `src`. Read [the flakelight
-> documentation][flakelight-src] for more detail.
+> `checks.formatting` by default checks files under the directory
+> specified by module argument `src` in [`mkFlake`][mkFlake] (i.e.,
+> `./.` in the above example).
+>
+> When `src` refers to other than the flake root, you may want to
+> inherit `inputs.self`, so that treefmt-nix can locate and check all
+> the files within your flake project instead of only those in the `src`
+> directory.
+>
+> **Example:**
+>
+> ```nix
+> {
+>   outputs =
+>     { flakelight-treefmt, ... }@inputs:
+>     flakelight-treefmt ./subdir {
+>       inherit inputs; # contains `self`
+>       ...
+>     };
+>   ...
+> }
+> ```
 
 You can also use this module with other flakelight modules.
 An example with [flakelight-rust] would be:
@@ -40,9 +57,8 @@ An example with [flakelight-rust] would be:
     flakelight-treefmt.inputs.flakelight.follows = "flakelight-rust/flakelight";
   };
   outputs =
-    { self, flakelight-rust, flakelight-treefmt, ... }:
+    { flakelight-rust, flakelight-treefmt, ... }:
     flakelight-rust ./. {
-      inputs.self = self;
       imports = [ flakelight-treefmt.flakelightModules.default ];
       treefmtConfig = { pkgs, ... }: {
         programs.rustfmt.enable = true;
@@ -78,7 +94,7 @@ The default value is `true`.
 [The BSD 3-clause license](LICENSE).
 
 [flakelight]: https://github.com/nix-community/flakelight
-[flakelight-src]: https://github.com/nix-community/flakelight/blob/master/API_GUIDE.md#module-arguments
 [flakelight-rust]: https://github.com/accelbread/flakelight-rust
+[mkFlake]: https://github.com/nix-community/flakelight/blob/master/API_GUIDE.md#mkflake
 [treefmt-nix]: https://github.com/numtide/treefmt-nix
 [treefmt-nix configuration docs]: https://github.com/numtide/treefmt-nix#configuration
