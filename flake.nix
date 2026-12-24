@@ -1,4 +1,6 @@
 {
+  description = "A flakelight module for treefmt-nix integration.";
+
   inputs = {
     flakelight.url = "github:nix-community/flakelight";
     treefmt-nix.url = "github:numtide/treefmt-nix";
