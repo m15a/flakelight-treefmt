@@ -7,6 +7,13 @@ formatter with one powered by [treefmt-nix].
 
 ## Usage
 
+> [!TIP]
+> **Quick start:**
+>
+> ```bash
+> nix flake init -t github:m15a/flakelight-treefmt
+> ```
+
 A minimal example looks like this:
 
 ```nix

@@ -33,6 +33,13 @@
         nixfmt.enable = true;
         rumdl-format.enable = true;
       };
+      templates = rec {
+        default = simple;
+        simple = {
+          path = ./templates/simple;
+          description = "Simple example of flakelight-treefmt";
+        };
+      };
       checks =
         { lib, pkgs, ... }:
         let
