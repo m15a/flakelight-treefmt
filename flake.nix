@@ -62,4 +62,6 @@
           ) ./.empty { treefmtConfig.projectRootFile = "custom"; };
         };
     };
+
+  nixConfig.commit-lock-file-summary = "chore: update flake inputs";
 }
