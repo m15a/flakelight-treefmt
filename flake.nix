@@ -41,25 +41,25 @@
           inherit (pkgs) system;
           eval = f: f.formatter.${system}.drvPath != null && f.checks.${system}.formatting.drvPath != null;
           check =
-            test: src: root:
-            assert (f: eval f && test f) (self src root);
+            test: root:
+            assert (f: eval f && test f) (self.lib.mkFlake ./test-src root);
             "";
           checkEval = check (_: true);
         in
         {
-          eval-empty = checkEval ./.empty { };
+          eval = checkEval { };
           project-root-by-default = check (
-            f: hasUnsafeInfix "${./.empty}" f.checks.${system}.formatting.buildCommand
-          ) ./.empty { };
+            f: hasUnsafeInfix "${./test-src}" f.checks.${system}.formatting.buildCommand
+          ) { };
           project-root-when-inherit-self = check (
             f: hasUnsafeInfix self.outPath f.checks.${system}.formatting.buildCommand
-          ) ./.empty { inputs.self = self; };
+          ) { inputs.self = self; };
           project-root-file-by-default = check (
             f: hasInfix "--tree-root-file=flake.nix" f.formatter.${system}.text
-          ) ./.empty { };
+          ) { };
           project-root-file-custom = check (
             f: hasInfix "--tree-root-file=custom" f.formatter.${system}.text
-          ) ./.empty { treefmtConfig.projectRootFile = "custom"; };
+          ) { treefmtConfig.projectRootFile = "custom"; };
         };
     };
 
