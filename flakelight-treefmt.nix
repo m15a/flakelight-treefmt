@@ -9,6 +9,7 @@
 let
   inherit (builtins) attrValues;
   inherit (lib)
+    mkDefault
     mkForce
     mkIf
     mkMerge
@@ -20,7 +21,11 @@ let
     ;
   inherit (inputs.treefmt-nix.lib) evalModule;
 
-  build = pkgs: (evalModule pkgs config.treefmtConfig).config.build;
+  tfcfg = {
+    imports = [ config.treefmtConfig ];
+    projectRootFile = mkDefault "flake.nix";
+  };
+  build = pkgs: (evalModule pkgs tfcfg).config.build;
   wrapper = pkgs: (build pkgs).wrapper;
 in
 

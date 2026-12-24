@@ -59,6 +59,9 @@ Your configuration for treefmt-nix. It can be either an inline module
 containing `programs.*` etc. (like the example above) or a path to a
 configuration file (e.g., `./treefmt.nix`).
 
+If you don't specify the `projectRootFile` option, it defaults to
+`flake.nix` (cf. [treefmt-nix configuration docs]).
+
 ### `treefmtWrapperInDevShell`
 
 Controls whether the `treefmt` command is added to `devShell.packages`.
@@ -78,3 +81,4 @@ The default value is `true`.
 [flakelight-src]: https://github.com/nix-community/flakelight/blob/master/API_GUIDE.md#module-arguments
 [flakelight-rust]: https://github.com/accelbread/flakelight-rust
 [treefmt-nix]: https://github.com/numtide/treefmt-nix
+[treefmt-nix configuration docs]: https://github.com/numtide/treefmt-nix#configuration
