@@ -58,15 +58,10 @@ The default value is `{}`.
 If you don't specify the `projectRootFile` option, it defaults to
 `flake.nix` (cf. [treefmt-nix configuration docs]).
 
-### `treefmtWrapperInDevShell`
-
-Controls whether the `treefmt` command is added to `devShell.packages`.
-The default value is `true`.
-
 ### `treefmtProgramsInDevShell`
 
 Controls whether all formatters/linters configured via `treefmtConfig`
-(e.g., `nixfmt`) are added to `devShell.packages`.
+(e.g., `nixfmt`) and the `treefmt` command are added to `devShell.packages`.
 The default value is `true`.
 
 ## Notes

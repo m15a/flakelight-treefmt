@@ -40,25 +40,16 @@ in
       default = { };
     };
 
-    treefmtWrapperInDevShell = mkOption {
-      description = "Whether to add treefmt wrapper to `devShell.packages`.";
-      type = bool;
-      default = true;
-    };
-
     treefmtProgramsInDevShell = mkOption {
-      description = "Whether to add treefmt programs to `devShell.packages`.";
+      description = "Whether to add treefmt programs and wrapper to `devShell.packages`.";
       type = bool;
       default = true;
     };
   };
 
   config = mkMerge [
-    (mkIf config.treefmtWrapperInDevShell {
-      devShell.packages = pkgs: [ (wrapper pkgs) ];
-    })
     (mkIf config.treefmtProgramsInDevShell {
-      devShell.packages = pkgs: attrValues (build pkgs).programs;
+      devShell.packages = pkgs: attrValues (build pkgs).programs ++ [ (wrapper pkgs) ];
     })
     {
       formatter = mkForce wrapper;
