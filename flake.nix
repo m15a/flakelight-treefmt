@@ -40,34 +40,7 @@
           description = "Simple example of flakelight-treefmt";
         };
       };
-      checks =
-        { lib, pkgs, ... }:
-        let
-          inherit (lib) hasInfix;
-          hasUnsafeInfix = path: text: hasInfix (lib.unsafeDiscardStringContext path) text;
-          inherit (pkgs) system;
-          eval = f: f.formatter.${system}.drvPath != null && f.checks.${system}.formatting.drvPath != null;
-          check =
-            test: root:
-            assert (f: eval f && test f) (self.lib.mkFlake ./test-src root);
-            "";
-          checkEval = check (_: true);
-        in
-        {
-          eval = checkEval { };
-          project-root-by-default = check (
-            f: hasUnsafeInfix "${./test-src}" f.checks.${system}.formatting.buildCommand
-          ) { };
-          project-root-when-inherit-self = check (
-            f: hasUnsafeInfix self.outPath f.checks.${system}.formatting.buildCommand
-          ) { inputs.self = self; };
-          project-root-file-by-default = check (
-            f: hasInfix "--tree-root-file=flake.nix" f.formatter.${system}.text
-          ) { };
-          project-root-file-custom = check (
-            f: hasInfix "--tree-root-file=custom" f.formatter.${system}.text
-          ) { treefmtConfig.projectRootFile = "custom"; };
-        };
+      checks = { lib, pkgs, ... }: import ./checks { inherit self lib pkgs; };
     };
 
   nixConfig.commit-lock-file-summary = "chore: update flake inputs";
