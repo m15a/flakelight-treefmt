@@ -39,4 +39,21 @@ builtins.listToAttrs [
   (check "project-root-file-custom" (
     f: hasInfix "--tree-root-file=custom" f.formatter.${system}.text
   ) { treefmtConfig.projectRootFile = "custom"; })
+
+  (check "no-dev-shell-by-default" (f: !(f ? devShells.${system}.default)) {
+    treefmtConfig.programs.nixfmt.enable = true;
+  })
+
+  (check "programs-in-dev-shell-by-option"
+    (
+      f:
+      (f ? devShells.${system}.default)
+      && builtins.elem pkgs.nixfmt f.devShells.${system}.default.nativeBuildInputs
+      && builtins.elem f.formatter.${system} f.devShells.${system}.default.nativeBuildInputs
+    )
+    {
+      treefmtProgramsInDevShell = true;
+      treefmtConfig.programs.nixfmt.enable = true;
+    }
+  )
 ]

@@ -62,7 +62,7 @@ If you don't specify the `projectRootFile` option, it defaults to
 
 Controls whether all formatters/linters configured via `treefmtConfig`
 (e.g., `nixfmt`) and the `treefmt` command are added to `devShell.packages`.
-The default value is `true`.
+The default value is `false`.
 
 ## Notes
 

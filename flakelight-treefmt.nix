@@ -43,7 +43,7 @@ in
     treefmtProgramsInDevShell = mkOption {
       description = "Whether to add treefmt programs and wrapper to `devShell.packages`.";
       type = bool;
-      default = true;
+      default = false;
     };
   };
 
