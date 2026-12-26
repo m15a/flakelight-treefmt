@@ -11,7 +11,7 @@
 let
   inherit (lib) hasInfix;
   hasUnsafeInfix = path: text: hasInfix (lib.unsafeDiscardStringContext path) text;
-  inherit (pkgs) system;
+  inherit (pkgs.stdenv.hostPlatform) system;
   eval = f: f.formatter.${system}.drvPath != null && f.checks.${system}.formatting.drvPath != null;
   check = name: test: root: {
     inherit name;
