@@ -5,6 +5,6 @@ rec {
   default = simple;
   simple = {
     path = ./simple;
-    description = "Simple example of flakelight-treefmt";
+    description = "Simple example of flakelight-treefmt.";
   };
 }
