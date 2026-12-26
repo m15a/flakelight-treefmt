@@ -1,4 +1,4 @@
-name: Update Flake Inputs
+name: Update
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  update-flake-inputs:
+  update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
