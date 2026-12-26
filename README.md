@@ -3,14 +3,13 @@
 This module extends your [flakelight] project to replace the built-in
 formatter with one powered by [treefmt-nix].
 
-## Usage
+## Quick Start
 
-> [!TIP]
-> **Quick start:**
->
-> ```bash
-> nix flake init -t github:m15a/flakelight-treefmt
-> ```
+```bash
+nix flake init -t github:m15a/flakelight-treefmt
+```
+
+## Usage
 
 A minimal example looks like this:
 
@@ -50,17 +49,15 @@ An example with [flakelight-rust] would be:
 
 ### `treefmtConfig`
 
-Your configuration for treefmt-nix. It can be either an inline module
-containing `programs.*` etc. or a path to a configuration file, e.g.,
-`./treefmt.nix`.
-The default value is `{}`.
+Your configuration for treefmt-nix. It can be either an inline module or a path
+to a configuration file. The default value is `{ }`.
 
-If you don't specify the `projectRootFile` option, it defaults to
-`flake.nix` (cf. [treefmt-nix configuration docs]).
+If you don't specify the `treefmtConfig.projectRootFile` option, it defaults to
+`flake.nix` (see [treefmt-nix configuration docs]).
 
 ### `treefmtProgramsInDevShell`
 
-Controls whether all formatters/linters configured via `treefmtConfig`
+Controls whether all formatters and linters configured via `treefmtConfig`
 (e.g., `nixfmt`) and the `treefmt` command are added to `devShell.packages`.
 The default value is `false`.
 
@@ -68,15 +65,16 @@ The default value is `false`.
 
 ### When and Why `inherit inputs;`
 
-Flakelight (and flakelight-treefmt) generate `checks.${system}.formatting`
-output to check formatting in `nix flake check`.
-By default, flakelight-treefmt checks files under the directory given by the
-first argument of [`mkFlake`][mkFlake], typically `./.`.
+Flakelight generates the `checks.${system}.formatting` output to check
+formatting in `nix flake check`.
+With flakelight-treefmt, `treefmt` inside the output checks files under the
+directory given by the first argument of [`mkFlake`][mkFlake] (typically `./.`)
+by default.
 
-When the argument refers to other than the flake root, you may want to inherit
-`inputs`, so that treefmt-nix can locate and check all the files within
-your flake project via `inputs.self` instead of only those in the directory.
-An example:
+When the argument refers to somewhere other than the flake root, say `./subdir`,
+you may want to inherit `inputs`, so that treefmt-nix can locate and check all
+the files within your flake project via `inputs.self` instead of only those in
+`./subdir`. An example:
 
 ```nix
 {
@@ -90,12 +88,9 @@ An example:
 }
 ```
 
-Without `inherit inputs;`, only files under `./subdir` are checked in
-`checks.${system}.formatting`.
-
 ## License
 
-[The BSD 3-clause license](LICENSE).
+[The BSD 3-Clause License](LICENSE).
 
 [flakelight]: https://github.com/nix-community/flakelight
 [flakelight-rust]: https://github.com/accelbread/flakelight-rust
